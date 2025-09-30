@@ -1,0 +1,86 @@
+/* LeetCode Classic Dot for Solved - CSS-only approach */
+/* Strategy:
+   - Target the new checkmark icon via stable attribute [data-icon="square-check"].
+   - Hide the visual glyph but keep layout box to avoid shifting.
+   - Overlay a small green dot centered where the icon sits using a pseudo-element on the SVG itself.
+   - Scope with container heuristics to minimize bleed.
+*/
+
+/* Scope: apply only within LeetCode main app containers to reduce risk */
+:root body #__next,
+:root body .chakra-ui-dark,
+:root body .chakra-ui-light {
+  /* noop; selector used to raise specificity context */
+}
+
+/* Base rule: turn the SVG box itself into a small circular dot */
+[data-icon="square-check"].svg-inline--fa {
+  /* Force the same centering strategy the original icon used */
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  /* Draw the small dot */
+  color: inherit;            /* keep context color (green) */
+  background: currentColor;  /* paint the dot */
+  border-radius: 9999px;     /* circle */
+  width: 0.5em;              /* smaller than 1em checkmark */
+  height: 0.5em;
+  display: block;            /* avoid inline baseline quirks */
+}
+
+/* Hide the inner glyph so only the circular background shows */
+[data-icon="square-check"].svg-inline--fa path {
+  visibility: hidden;
+}
+
+/* Densely packed contexts get a slightly smaller dot */
+div[role="row"] [data-icon="square-check"].svg-inline--fa,
+li [data-icon="square-check"].svg-inline--fa {
+  width: 0.4em;
+  height: 0.4em;
+}
+
+/* Neutralize any size utilities that might conflict (e.g., h-[1em]) */
+[data-icon="square-check"].svg-inline--fa[class*="h-["] {
+  height: 0.5em !important;
+}
+div[role="row"] [data-icon="square-check"].svg-inline--fa[class*="h-["],
+li [data-icon="square-check"].svg-inline--fa[class*="h-["] {
+  height: 0.4em !important;
+}
+
+/* X mark (wrong/failed) → small red dot with identical centering */
+[data-icon="square-xmark"].svg-inline--fa {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  color: inherit;            /* keep red from context */
+  background: currentColor;  /* paint red dot */
+  border-radius: 9999px;
+  width: 0.5em;
+  height: 0.5em;
+  display: block;
+}
+
+[data-icon="square-xmark"].svg-inline--fa path {
+  visibility: hidden;
+}
+
+div[role="row"] [data-icon="square-xmark"].svg-inline--fa,
+li [data-icon="square-xmark"].svg-inline--fa {
+  width: 0.4em;
+  height: 0.4em;
+}
+
+[data-icon="square-xmark"].svg-inline--fa[class*="h-["] {
+  height: 0.5em !important;
+}
+div[role="row"] [data-icon="square-xmark"].svg-inline--fa[class*="h-["],
+li [data-icon="square-xmark"].svg-inline--fa[class*="h-["] {
+  height: 0.4em !important;
+}
+
